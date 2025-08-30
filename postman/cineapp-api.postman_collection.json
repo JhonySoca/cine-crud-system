@@ -1,0 +1,171 @@
+{
+  "info": {
+    "name": "CineApp API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "c0a5cde0-7c2d-4a56-9b5d-000000000001"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/login", "host": ["{{baseUrl}}"], "path": ["login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res && res.success && res.access_token) {",
+                  "  pm.environment.set('token', res.access_token);",
+                  "  pm.test('Token guardado en environment', function () { pm.expect(pm.environment.get('token')).to.be.a('string').and.not.empty; });",
+                  "} else {",
+                  "  pm.test('No se pudo obtener token', function () { pm.expect(false).to.be.true; });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/me", "host": ["{{baseUrl}}"], "path": ["me"] }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/logout", "host": ["{{baseUrl}}"], "path": ["logout"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Películas",
+      "protocolProfileBehavior": { "disableBodyPruning": true},
+      "item": [
+        {
+          "name": "Listar (con filtros)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/peliculas?search=&genero=&estado=&page=1&pageSize=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["peliculas"],
+              "query": [
+                {"key": "search", "value": ""},
+                {"key": "genero", "value": ""},
+                {"key": "estado", "value": ""},
+                {"key": "page", "value": "1"},
+                {"key": "pageSize", "value": "10"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear",
+          "request": {
+            "method": "POST",
+            "header": [ {"key":"Content-Type","value":"application/json"} ],
+            "url": { "raw": "{{baseUrl}}/peliculas", "host": ["{{baseUrl}}"], "path": ["peliculas"] },
+            "body": { "mode": "raw", "raw": "{\n  \"titulo\": \"Mi película de prueba\",\n  \"sinopsis\": \"Una sinopsis opcional\",\n  \"duracion_min\": 120,\n  \"clasificacion\": \"APT\",\n  \"estado\": \"activo\",\n  \"fecha_estreno\": \"2025-01-15\",\n  \"generos\": [1, 2]\n}" }
+          }
+        },
+        {
+          "name": "Detalle",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/peliculas/1", "host": ["{{baseUrl}}"], "path": ["peliculas","1"] } }
+        },
+        {
+          "name": "Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [ {"key":"Content-Type","value":"application/json"} ],
+            "url": { "raw": "{{baseUrl}}/peliculas/1", "host": ["{{baseUrl}}"], "path": ["peliculas","1"] },
+            "body": { "mode": "raw", "raw": "{\n  \"titulo\": \"Mi película de prueba (editada)\",\n  \"sinopsis\": \"Sinopsis actualizada\",\n  \"duracion_min\": 125,\n  \"clasificacion\": \"APT\",\n  \"estado\": \"activo\",\n  \"fecha_estreno\": \"2025-01-20\",\n  \"generos\": [2]\n}" }
+          }
+        },
+        {
+          "name": "Eliminar",
+          "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/peliculas/1", "host": ["{{baseUrl}}"], "path": ["peliculas","1"] } }
+        }
+      ]
+    },
+    {
+      "name": "Turnos",
+      "item": [
+        {
+          "name": "Listar (con filtros)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/turnos?peliculaId=1&sala=Sala%201&desde=2025-02-01%2008:00:00&hasta=2025-02-28%2023:59:59",
+              "host": ["{{baseUrl}}"],
+              "path": ["turnos"],
+              "query": [
+                {"key":"peliculaId","value":"1"},
+                {"key":"sala","value":"Sala 1"},
+                {"key":"desde","value":"2025-02-01 08:00:00"},
+                {"key":"hasta","value":"2025-02-28 23:59:59"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear",
+          "request": {
+            "method": "POST",
+            "header": [ {"key":"Content-Type","value":"application/json"} ],
+            "url": { "raw": "{{baseUrl}}/turnos", "host": ["{{baseUrl}}"], "path": ["turnos"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pelicula_id\": 1,\n  \"sala\": \"Sala 1\",\n  \"inicio\": \"2025-02-15 18:00:00\",\n  \"fin\": \"2025-02-15 20:10:00\",\n  \"precio\": 25.5,\n  \"idioma\": \"doblado\",\n  \"formato\": \"2D\",\n  \"aforo\": 100,\n  \"estado\": \"activo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Detalle",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/turnos/1", "host": ["{{baseUrl}}"], "path": ["turnos","1"] } }
+        },
+        {
+          "name": "Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [ {"key":"Content-Type","value":"application/json"} ],
+            "url": { "raw": "{{baseUrl}}/turnos/1", "host": ["{{baseUrl}}"], "path": ["turnos","1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pelicula_id\": 1,\n  \"sala\": \"Sala 1\",\n  \"inicio\": \"2025-02-15 18:00:00\",\n  \"fin\": \"2025-02-15 20:20:00\",\n  \"precio\": 30,\n  \"idioma\": \"subtitulado\",\n  \"formato\": \"2D\",\n  \"aforo\": 110,\n  \"estado\": \"activo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar",
+          "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/turnos/1", "host": ["{{baseUrl}}"], "path": ["turnos","1"] } }
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [ { "key": "token", "value": "{{token}}", "type": "string" } ]
+  },
+  "event": [],
+  "variable": []
+}

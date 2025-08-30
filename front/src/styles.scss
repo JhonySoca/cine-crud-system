@@ -1,0 +1,51 @@
+
+// Global theme variables
+$primary: #6f42c1; // purple tone similar to the screenshot
+$body-bg: #f3f1f9;
+$body-color: #2b2b2b;
+
+
+
+// Base layout helpers
+.app-bg-gradient {
+  background: linear-gradient(180deg, #6f42c1 0%, #5a37a4 45%, #4a2e8b 100%);
+}
+
+.container-page {
+  padding: 1.25rem;
+}
+
+.card-quiet {
+  border: 0;
+  box-shadow: 0 6px 18px rgba(27, 16, 51, 0.1);
+  border-radius: .75rem;
+}
+
+.badge-soft {
+  background-color: rgba(111, 66, 193, .12);
+  color: #4a2e8b;
+}
+
+.btn-soft-primary {
+  background: rgba(111, 66, 193, .12);
+  color: #4a2e8b;
+  border: none;
+}
+.btn-soft-primary:hover { background: rgba(111, 66, 193, .2); color: #3c2770; }
+
+// Utilities to resemble screenshot spacing
+.section-title { font-weight: 600; font-size: 1.25rem; }
+.filters-bar { gap: .75rem; }
+
+// Fix for table and forms spacing in legacy components
+.table-sm td, .table-sm th { padding: .5rem .625rem; }
+.form-control, .form-select { border-radius: .5rem; }
+
+// Header pills
+.navbar-pills .nav-link {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: rgba(255,255,255,.12); color: #fff; border: none;
+}
+.navbar-pills .nav-link.active, .navbar-pills .nav-link:hover {
+  background: #fff; color: #4a2e8b;
+}
